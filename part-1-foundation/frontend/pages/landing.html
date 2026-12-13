@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberGuard AI — AI-Powered Network Intrusion Detection</title>
+<link rel="stylesheet" href="/assets/css/main.css">
+<script src="/assets/js/icons.js" defer></script>
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/theme.js" defer></script>
+</head>
+<body class="landing">
+
+<nav class="landing-nav">
+  <div class="flex items-center gap-2">
+    <div class="brand-mark">C</div>
+    <span class="brand-name" data-i18n="brand.name"></span>
+  </div>
+  <div class="landing-nav-actions">
+    <button class="icon-btn" id="theme-toggle" data-i18n-title="settings.appearance.title"></button>
+    <button class="icon-btn" id="lang-toggle" data-i18n-title="settings.language.title">
+      <span id="lang-current-label" style="font-size:11px;font-weight:700;"></span>
+    </button>
+    <a class="btn btn-primary btn-sm" href="/login.html" data-i18n="landing.cta.login"></a>
+  </div>
+</nav>
+
+<header class="landing-hero">
+  <div class="auth-scanline"></div>
+  <h1><span data-i18n="landing.hero.title"></span></h1>
+  <p data-i18n="landing.hero.subtitle"></p>
+  <div class="landing-hero-actions">
+    <a class="btn btn-primary" href="/login.html" data-i18n="landing.cta.login"></a>
+    <a class="btn btn-secondary" href="#features" data-i18n="landing.cta.learn"></a>
+  </div>
+</header>
+
+<section class="landing-section" id="features">
+  <div class="landing-section-head">
+    <h2 data-i18n="landing.features.title"></h2>
+  </div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="kpi-icon"></div>
+      <h3 data-i18n="landing.features.auth.title"></h3>
+      <p data-i18n="landing.features.auth.body"></p>
+    </div>
+    <div class="feature-card">
+      <div class="kpi-icon crit"></div>
+      <h3 data-i18n="landing.features.rbac.title"></h3>
+      <p data-i18n="landing.features.rbac.body"></p>
+    </div>
+    <div class="feature-card">
+      <div class="kpi-icon info"></div>
+      <h3 data-i18n="landing.features.logs.title"></h3>
+      <p data-i18n="landing.features.logs.body"></p>
+    </div>
+    <div class="feature-card">
+      <div class="kpi-icon warn"></div>
+      <h3 data-i18n="landing.features.health.title"></h3>
+      <p data-i18n="landing.features.health.body"></p>
+    </div>
+  </div>
+</section>
+
+<section class="landing-section" style="padding-top:0;">
+  <div class="banner banner-neutral" style="max-width:820px;margin:0 auto;">
+    <span id="disclaimer-icon"></span>
+    <span data-i18n="landing.disclaimer"></span>
+  </div>
+</section>
+
+<footer class="landing-footer">
+  <span data-i18n="brand.name"></span> — <span data-i18n="landing.footer.rights"></span>
+</footer>
+
+<script>
+  document.addEventListener('DOMContentLoaded', async () => {
+    await initI18n();
+    document.querySelectorAll('.feature-card .kpi-icon')[0].innerHTML = icon('key');
+    document.querySelectorAll('.feature-card .kpi-icon')[1].innerHTML = icon('users');
+    document.querySelectorAll('.feature-card .kpi-icon')[2].innerHTML = icon('logs');
+    document.querySelectorAll('.feature-card .kpi-icon')[3].innerHTML = icon('cpu');
+    document.getElementById('disclaimer-icon').innerHTML = icon('info');
+    document.getElementById('theme-toggle').innerHTML = icon(document.documentElement.getAttribute('data-theme') === 'dark' ? 'sun' : 'moon');
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      toggleTheme();
+      document.getElementById('theme-toggle').innerHTML = icon(document.documentElement.getAttribute('data-theme') === 'dark' ? 'sun' : 'moon');
+    });
+    document.getElementById('lang-toggle').addEventListener('click', toggleLanguage);
+  });
+</script>
+</body>
+</html>

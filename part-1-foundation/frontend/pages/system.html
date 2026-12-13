@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System — CyberGuard AI</title>
+<link rel="stylesheet" href="/assets/css/main.css">
+
+<script src="/assets/js/icons.js" defer></script>
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/api.js" defer></script>
+<script src="/assets/js/auth.js" defer></script>
+<script src="/assets/js/toast.js" defer></script>
+<script src="/assets/js/modal.js" defer></script>
+<script src="/assets/js/format.js" defer></script>
+<script src="/assets/js/nav.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-mark">C</div>
+      <span class="brand-name" data-i18n="brand.name"></span>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+    <div class="sidebar-foot">
+      <div class="sidebar-foot-text mono">v1.0 · IDS</div>
+    </div>
+  </aside>
+
+  <div class="main-col">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn menu-toggle" id="menu-toggle" data-i18n-title="common.filter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <button class="icon-btn" id="collapse-toggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <h2 class="topbar-title" id="topbar-title"></h2>
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" id="theme-toggle"></button>
+        <button class="icon-btn" id="lang-toggle"><span id="lang-current-label" style="font-size:11px;font-weight:700;"></span></button>
+        <div class="user-menu">
+          <div class="user-chip" id="user-chip">
+            <div class="user-avatar" id="user-avatar"></div>
+            <div>
+              <div class="user-chip-name" id="user-chip-name"></div>
+              <div class="user-chip-role" id="user-chip-role"></div>
+            </div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+          <div class="dropdown-menu" id="user-dropdown">
+            <a class="dropdown-menu-item" href="/settings.html">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 0 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 0 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 0 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 0 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1Z"/></svg>
+              <span data-i18n="nav.settings"></span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-menu-item" id="logout-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17 21 12 16 7"/><path d="M21 12H9"/></svg>
+              <span data-i18n="nav.logout"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content" id="page-content">
+
+      <div class="page-head">
+        <div><h1 data-i18n="system.title"></h1><p data-i18n="system.subtitle"></p></div>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-head"><div class="card-title" data-i18n="system.api"></div></div>
+          <div id="status-api"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title" data-i18n="system.database"></div></div>
+          <div id="status-db"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  const user = Auth.requireAuth();
+  if (!user) return;
+  
+  await initI18n();
+  await renderAppShell('system');
+  // Page-specific scripts (static/js/pages/*.js) wait for this event
+  // instead of running as soon as they're parsed, so they never run
+  // before the i18n dictionary has loaded (a real race that showed up
+  // in browser testing: page scripts are deferred and were executing
+  // before this DOMContentLoaded handler populated the translations).
+  document.dispatchEvent(new CustomEvent('app:shell-ready'));
+});
+</script>
+<script src="/assets/js/pages/system.js" defer></script>
+
+</body>
+</html>

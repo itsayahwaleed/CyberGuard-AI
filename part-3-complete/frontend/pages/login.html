@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — CyberGuard AI</title>
+<link rel="stylesheet" href="/assets/css/main.css">
+<script src="/assets/js/icons.js" defer></script>
+<script src="/assets/js/i18n.js" defer></script>
+<script src="/assets/js/theme.js" defer></script>
+<script src="/assets/js/api.js" defer></script>
+<script src="/assets/js/auth.js" defer></script>
+<script src="/assets/js/toast.js" defer></script>
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-scanline"></div>
+  <div class="auth-topbar">
+    <button class="icon-btn" id="theme-toggle"></button>
+    <button class="icon-btn" id="lang-toggle"><span id="lang-current-label" style="font-size:11px;font-weight:700;"></span></button>
+  </div>
+
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="brand-mark">C</div>
+      <span class="brand-name" data-i18n="brand.name"></span>
+    </div>
+    <div class="auth-head">
+      <h1 data-i18n="auth.login.title"></h1>
+      <p data-i18n="auth.login.subtitle"></p>
+    </div>
+
+    <div id="login-banner"></div>
+
+    <form id="login-form" novalidate>
+      <div class="field">
+        <label for="email" data-i18n="auth.login.email"></label>
+        <input class="input" type="email" id="email" name="email" autocomplete="username" required>
+        <span class="field-error hidden" id="email-error"></span>
+      </div>
+      <div class="field">
+        <label for="password" data-i18n="auth.login.password"></label>
+        <div class="input-group">
+          <input class="input" type="password" id="password" name="password" autocomplete="current-password" required>
+          <button type="button" class="input-group-btn" id="toggle-password" data-i18n-title="auth.login.showPassword"></button>
+        </div>
+        <span class="field-error hidden" id="password-error"></span>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="login-submit">
+        <span data-i18n="auth.login.submit"></span>
+      </button>
+    </form>
+
+    <p class="auth-foot-note" data-i18n="auth.login.noAccount"></p>
+    <p class="auth-foot-note mono" style="opacity:.7;" data-i18n="auth.login.demoHint"></p>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+  await initI18n();
+
+  document.getElementById('theme-toggle').innerHTML = icon(document.documentElement.getAttribute('data-theme') === 'dark' ? 'sun' : 'moon');
+  document.getElementById('theme-toggle').addEventListener('click', () => {
+    toggleTheme();
+    document.getElementById('theme-toggle').innerHTML = icon(document.documentElement.getAttribute('data-theme') === 'dark' ? 'sun' : 'moon');
+  });
+  document.getElementById('lang-toggle').addEventListener('click', async () => {
+    toggleLanguage();
+  });
+  document.addEventListener('i18n:applied', () => {
+    document.getElementById('toggle-password').innerHTML = icon('eye');
+  });
+
+  // If already logged in, skip straight to the dashboard.
+  if (Auth.isLoggedIn()){
+    location.href = '/dashboard.html';
+    return;
+  }
+
+  const params = new URLSearchParams(location.search);
+  if (params.get('reason') === 'expired'){
+    document.getElementById('login-banner').innerHTML =
+      `<div class="banner banner-warning">${icon('alertTriangle')}<span>${t('error.401.body')}</span></div>`;
+  }
+
+  let showingPassword = false;
+  document.getElementById('toggle-password').addEventListener('click', () => {
+    showingPassword = !showingPassword;
+    document.getElementById('password').type = showingPassword ? 'text' : 'password';
+    document.getElementById('toggle-password').innerHTML = icon(showingPassword ? 'eyeOff' : 'eye');
+  });
+
+  const form = document.getElementById('login-form');
+  const submitBtn = document.getElementById('login-submit');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    document.getElementById('email-error').classList.add('hidden');
+    document.getElementById('password-error').classList.add('hidden');
+    document.getElementById('email').classList.remove('has-error');
+    document.getElementById('password').classList.remove('has-error');
+
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+
+    if (!email || !password){
+      if (!email){ document.getElementById('email').classList.add('has-error'); }
+      if (!password){ document.getElementById('password').classList.add('has-error'); }
+      showToast(t('common.error.generic'), 'error');
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `<span>${t('auth.login.signingIn')}</span>`;
+
+    try {
+      const result = await Api.login(email, password);
+      setSession(result.access_token, result.user);
+      showToast(t('toast.loginSuccess'), 'success');
+      const next = params.get('next');
+      location.href = next ? decodeURIComponent(next) : '/dashboard.html';
+    } catch (err) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = `<span>${t('auth.login.submit')}</span>`;
+      const message = err.status === 401 && /disabled/i.test(err.message)
+        ? t('auth.login.error.disabled')
+        : (err.status === 401 ? t('auth.login.error.invalid') : (err.message || t('common.error.generic')));
+      showToast(message, 'error');
+      document.getElementById('email').classList.add('has-error');
+      document.getElementById('password').classList.add('has-error');
+    }
+  });
+});
+</script>
+</body>
+</html>
